@@ -951,17 +951,12 @@ document.getElementById("ajouter-question-exercice")
 
    document.getElementById("enregistrer-exercice")
     .addEventListener("click", () => {
-        const classeId = Number(
-            document.getElementById("exercice-classe").value
-        );
-
+        const classeId = Number(document.getElementById("exercice-classe").value);
         const matiere = document.getElementById("exercice-matiere").value;
         const titre = document.getElementById("exercice-titre").value.trim();
         const consigne = document.getElementById("exercice-consigne").value.trim();
 
-        const blocs = [
-            ...zoneQuestions.querySelectorAll(".question-exercice")
-        ];
+        const blocs = [...zoneQuestions.querySelectorAll(".question-exercice")];
 
         const questions = blocs.map(bloc => ({
             enonce: bloc.querySelector(".question-enonce").value.trim(),
@@ -1001,10 +996,16 @@ document.getElementById("ajouter-question-exercice")
         exercices.push(nouvelExercice);
         sauvegarderDonnees();
 
-        alert("Exercice enregistré ! Tu peux maintenant le distribuer aux robots.");
+        alert("Exercice enregistré !");
 
         afficherFonctionCours("exercices");
     });
+
+    document.getElementById("exercice-classe")
+    .addEventListener("change", afficherListeExercicesADistribuer);
+
+document.getElementById("retour-menu-cours-bas")
+    .addEventListener("click", afficherMenuCours);
 
             if (!titre) {
                 alert("Écris un titre pour l'exercice.");
@@ -1067,6 +1068,8 @@ afficherFonctionCours("exercices");
 
     // Ajouter automatiquement la première question
 document.getElementById("ajouter-question-exercice").click();
+
+afficherListeExercicesADistribuer();
 }
 
 afficherListeExercicesADistribuer();
