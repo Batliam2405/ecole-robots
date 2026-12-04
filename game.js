@@ -949,21 +949,62 @@ document.getElementById("ajouter-question-exercice")
         bloc.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    document.getElementById("enregistrer-exercice")
-        .addEventListener("click", () => {
-            const classeId = Number(
-                document.getElementById("exercice-classe").value
-            );
-            const matiere = document.getElementById("exercice-matiere").value;
-            const titre = document.getElementById("exercice-titre").value.trim();
-            const consigne = document.getElementById("exercice-consigne").value.trim();
+   document.getElementById("enregistrer-exercice")
+    .addEventListener("click", () => {
+        const classeId = Number(
+            document.getElementById("exercice-classe").value
+        );
 
-            const blocs = [...zoneQuestions.querySelectorAll(".question-exercice")];
+        const matiere = document.getElementById("exercice-matiere").value;
+        const titre = document.getElementById("exercice-titre").value.trim();
+        const consigne = document.getElementById("exercice-consigne").value.trim();
 
-            const questions = blocs.map(bloc => ({
-                enonce: bloc.querySelector(".question-enonce").value.trim(),
-                reponse: bloc.querySelector(".question-reponse").value.trim()
-            }));
+        const blocs = [
+            ...zoneQuestions.querySelectorAll(".question-exercice")
+        ];
+
+        const questions = blocs.map(bloc => ({
+            enonce: bloc.querySelector(".question-enonce").value.trim(),
+            reponse: bloc.querySelector(".question-reponse").value.trim()
+        }));
+
+        if (!titre) {
+            alert("Écris un titre pour l'exercice.");
+            return;
+        }
+
+        if (questions.length === 0) {
+            alert("Ajoute au moins une question.");
+            return;
+        }
+
+        if (questions.some(q => !q.enonce || !q.reponse)) {
+            alert("Complète toutes les questions et leurs réponses attendues.");
+            return;
+        }
+
+        const classe = classes.find(c => Number(c.id) === classeId);
+
+        const nouvelExercice = {
+            id: prochainIdExercice++,
+            titre,
+            consigne,
+            classeId,
+            classeNom: classe ? classe.nom : "Classe inconnue",
+            matiere,
+            questions,
+            reponsesRobots: [],
+            statut: "à distribuer",
+            date: new Date().toLocaleDateString("fr-FR")
+        };
+
+        exercices.push(nouvelExercice);
+        sauvegarderDonnees();
+
+        alert("Exercice enregistré ! Tu peux maintenant le distribuer aux robots.");
+
+        afficherFonctionCours("exercices");
+    });
 
             if (!titre) {
                 alert("Écris un titre pour l'exercice.");
@@ -1027,6 +1068,8 @@ afficherFonctionCours("exercices");
     // Ajouter automatiquement la première question
 document.getElementById("ajouter-question-exercice").click();
 }
+
+afficherListeExercicesADistribuer();
 
 
 
